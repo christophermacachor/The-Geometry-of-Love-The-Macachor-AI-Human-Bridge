@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Christopher Macachor">
+<meta name="description" content="The Geometry of Love: a territory-first framework and experimental proposal for examining structural correspondence between human and AI interpretations of music.">
+<meta name="citation_title" content="The Geometry of Love: The Macachor AI-Human Bridge">
+<meta name="citation_author" content="Christopher Macachor">
+<meta name="citation_doi" content="10.5281/zenodo.24853335">
+<title>The Geometry of Love — Macachor AI-Human Bridge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0E1A;--panel:#12172A;--panel2:#171D36;--ink:#EDEAE2;--dim:#A8AEC2;--gold:#D4A24C;--human:#C96F5A;--ai:#5FB3B5;--line:#262D4A}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 Inter,sans-serif}
+.wrap{max-width:900px;margin:auto;padding:0 22px}h1,h2,h3{font-family:Fraunces,serif;font-weight:500;line-height:1.16}
+h2{font-size:clamp(27px,4vw,35px);margin:14px 0 10px}h3{font-size:19px}
+p+p{margin-top:14px}strong{color:var(--ink)}em{color:var(--gold)}
+a{color:var(--ai);text-underline-offset:3px}a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.eyebrow,.mono,.tag,.lbl,.k,.plbl{font-family:"JetBrains Mono",monospace}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+header{min-height:78vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:70px 0 55px;border-bottom:1px solid var(--line)}
+header .wrap{position:relative;z-index:2}.hero-title{font-size:clamp(44px,9vw,96px);font-weight:300;letter-spacing:-.035em;margin:20px 0 12px;line-height:.98}
+.hero-title .love{font-weight:700;color:var(--gold);font-style:italic}.hero-sub{max-width:650px;color:var(--dim);font-size:18px}
+.hero-formula{margin-top:38px;color:var(--gold);font:13px "JetBrains Mono",monospace;letter-spacing:.04em}.deposit{margin-top:12px;color:var(--dim);font:11px "JetBrains Mono",monospace}
+.waves{position:absolute;inset:0;width:100%;height:100%;opacity:.42;pointer-events:none}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-260px)}}.waves .layer{animation:drift 30s linear infinite alternate}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.waves .layer{animation:none}}
+section{padding:66px 0;border-bottom:1px solid var(--line)}.lede{max-width:700px;color:var(--dim);font-size:17px;margin-bottom:30px}
+blockquote{border-left:3px solid var(--gold);padding:7px 0 7px 22px;margin:30px 0;font:24px/1.42 Fraunces,serif}
+.principle,.formula,.def,.sig,.prompt,.pipe-node{background:var(--panel);border:1px solid var(--line);border-radius:13px}
+.principle{background:var(--panel2);padding:24px 27px;margin:30px 0}.lbl{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}.principle p{margin:9px 0 0}
+.steps,.stages{margin-top:25px}.step,.stage{display:flex;gap:17px;padding:17px 0;border-top:1px solid var(--line)}
+.step:before{content:counter(step,decimal-leading-zero);counter-increment:step;min-width:34px;color:var(--gold);font:13px "JetBrains Mono",monospace}.steps{counter-reset:step}
+.step p,.stage p{margin:0;color:var(--dim);font-size:15px}.step strong,.stage strong{display:block;color:var(--ink);margin-bottom:3px}
+.song{margin-top:28px;font:23px Fraunces,serif}.song small{display:block;margin-top:6px;color:var(--dim);font:11px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
+.verdict{margin-top:28px}.who,.them{font:11px "JetBrains Mono",monospace;letter-spacing:.18em;text-transform:uppercase}.who{color:var(--ai)}.them{color:var(--human);margin-top:18px}.verdict p{color:var(--dim);margin:5px 0 0}
+.defs,.pair,.pipe-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
+.def{padding:18px 20px}.def h3{color:var(--gold);margin:0}.def p,.sig p,.pipe-node p{font-size:14px;color:var(--dim);margin:7px 0 0}
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:25px 0;font:12px "JetBrains Mono",monospace}
+.chain span{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:8px 13px}.chain i{color:var(--gold);font-style:normal}
+.tbl{width:100%;border-collapse:collapse;margin-top:25px;font-size:14px}.tbl th{font:11px "JetBrains Mono",monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);text-align:left}
+.tbl th,.tbl td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}.tbl td{color:var(--dim)}.tbl td:first-child{color:var(--ink);font-weight:600}
+.formula{padding:22px 24px;margin:22px 0}.eq{font:16px "JetBrains Mono",monospace;color:var(--gold)}.formula ul{list-style:none;padding:0;margin:13px 0 0}.formula li{font-size:14px;color:var(--dim);padding:4px 0}.formula b{color:var(--ink);font:500 13px "JetBrains Mono",monospace}
+.sig{padding:21px}.tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase}.human .tag{color:var(--human)}.ai .tag{color:var(--ai)}
+.bars{display:flex;align-items:flex-end;gap:4px;height:40px;margin-top:15px}.bars i{flex:1;border-radius:2px;display:block}.human .bars i{background:var(--human)}.ai .bars i{background:var(--ai)}
+.meet{text-align:center;color:var(--gold);font:11px "JetBrains Mono",monospace;letter-spacing:.17em;text-transform:uppercase;margin-top:25px}
+.stages{counter-reset:stage}.stage:before{content:counter(stage);counter-increment:stage;min-width:32px;color:var(--gold);font:26px Fraunces,serif}
+.prompt{padding:19px 22px;margin:17px 0;border-left:3px solid var(--ai)}.prompt.p-human{border-left-color:var(--human)}.plbl{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ai)}.p-human .plbl{color:var(--human)}.prompt p{font-size:14.5px;color:var(--dim);margin:8px 0 0}
+.pipe{margin-top:30px}.pipe-node{padding:16px 19px}.k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}.pipe-arrow{text-align:center;color:var(--gold);padding:5px}
+.closing{background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:43px 30px;margin:65px 0;text-align:center}.closing h2{font-weight:300;font-size:clamp(28px,5vw,44px)}.closing p{max-width:620px;margin:15px auto 0;color:var(--dim)}
+footer{padding:38px 0 60px}.refs{list-style:none;padding:0;color:var(--dim);font-size:13px}.refs li{padding:6px 0;overflow-wrap:anywhere}.disclaim{font-size:12.5px;color:var(--dim);border-top:1px solid var(--line);padding-top:22px;margin-top:28px}
+@media(max-width:640px){.defs,.pair,.pipe-split{grid-template-columns:1fr}.tbl{display:block;overflow-x:auto}.closing{padding:34px 20px}section{padding:52px 0}}
+</style>
+</head>
+<body>
+<header>
+<svg class="waves" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="layer">
+<path d="M0 300 Q100 180 200 300 T400 300 T600 300 T800 300 T1000 300 T1200 300 T1400 300 T1600 300" stroke="#D4A24C" stroke-width="1.2" fill="none"/>
+<path d="M0 330 Q80 250 160 330 T320 330 T480 330 T640 330 T800 330 T960 330 T1120 330 T1280 330 T1440 330 T1600 330" stroke="#5FB3B5" fill="none"/>
+<path d="M0 270 Q120 210 240 270 T480 270 T720 270 T960 270 T1200 270 T1440 270 T1680 270" stroke="#C96F5A" fill="none"/></g></svg>
+<div class="wrap">
+<div class="eyebrow">Macachor AI-Human Bridge · Territory-First Framework</div>
+<h1 class="hero-title">The Geometry<br>of <span class="love">Love</span></h1>
+<p class="hero-sub">One territory. Different architectures. How distinct interpreters—human and machine—may identify corresponding structure in a common signal without sharing semantics, mathematics, or experience.</p>
+<div class="hero-formula">TERRITORY → OBSERVATION → INTERPRETATION → CORRESPONDENCE</div>
+<div class="deposit">DOI 10.5281/zenodo.24853335 · Version 1.0 · 2026-12-04 · Deposit record identity supplied by author</div>
+</div>
+</header>
+
+<main class="wrap">
+<section id="case">
+<div class="eyebrow">01 · Disclosure Sequence — Illustrative Case Study</div>
+<h2>A blind read of a father's joy</h2>
+<p class="lede">This case study illustrates a proposed distinction: an AI system can analyze musical organization without being supplied the lyrics or intended meaning, while a human listener can describe a lived response to the same musical work. Similarity between the resulting accounts is a lead for investigation—not, by itself, proof that emotion has been measured or decoded.</p>
+<p>A human supplied a musical score and withheld the lyrics and contextual explanation. The following structural reading was reported as the AI's interpretation. The musical observations should be checked against the exact score edition and performance used in any formal replication.</p>
+<div class="steps">
+<div class="step"><p><strong>Moderate, forward-moving gait</strong>Tempo and rhythmic motion were interpreted as a steady approach or anticipation. The measurable observation is the tempo and rhythmic pattern; “anticipation” is an interpretation.</p></div>
+<div class="step"><p><strong>Expansion into a wider harmonic field</strong>Changes in register, voicing, texture, or harmonic spacing can create a sense of opening. “Wonder” is a possible human-readable interpretation, not a direct acoustic measurement.</p></div>
+<div class="step"><p><strong>Dissonance and delayed harmonic expectation</strong>Tension may arise from harmonic function, dissonance, voice-leading, rhythm, and expectation. The precise chord and its resolution must be verified from the score rather than assumed.</p></div>
+<div class="step"><p><strong>Melodic suspension over changing harmony</strong>A melody may delay its arrival while accompaniment changes beneath it. “Vulnerability” or “holding a breath” are interpretive descriptions of that relationship.</p></div>
+<div class="step"><p><strong>Return, repetition, and ending behavior</strong>Repeated material and a fading or non-final ending can be interpreted as continuity or tenderness. The actual cadence and ending must be established from the selected recording or score.</p></div>
+</div>
+<p class="song">“Isn't She Lovely” — Stevie Wonder<small>A father's celebration of the birth of his daughter, Aisha</small></p>
+<div class="verdict"><div class="who">AI — reported blind structural interpretation</div><p>Anticipation, wonder, vulnerability, tension, gratitude, and tenderness.</p>
+<div class="them">Human — semantic interpretation disclosed afterward</div><p>Amazement, wonder, gratitude, connection, and celebration.</p></div>
+<p style="margin-top:28px"><strong>The reported convergence is meaningful as an illustrative observation.</strong> It motivates a controlled test of whether independently produced accounts correspond to identifiable features of the same musical territory. It does not establish that the AI experienced the father's emotion, that emotion is a directly measured acoustic variable, or that the two interpreters reached identical internal states.</p>
+<blockquote>“The territory precedes its interpretation. The artifact is the human's expression; the interpretation is an encounter with that expression.”</blockquote>
+<p>Labels such as happy, sad, angry, or loving are compressed human descriptions. Musical territory includes measurable organization—timing, dynamics, harmony, melody, timbre, rhythm, and their development. The research question is whether those relationships can be identified independently and whether they correspond to patterns in human reports without supplying the labels in advance.</p>
+<div class="principle"><div class="lbl">One territory · Different architectures</div><p>The score or recording is the shared source artifact. It is not identical to the listener's lived experience, the AI's internal computation, or either system's written account. The human and AI occupy different biological and computational conditions. Their outputs can be compared as representations of a common source, while their experiences and mechanisms remain distinct.</p></div>
+</section>
+
+<section id="framework">
+<div class="eyebrow">02 · Research Framework &amp; Experimental Proposal</div>
+<h2>Territory before interpretation</h2>
+<p class="lede">The Macachor AI-Human Bridge investigates whether distinct forms of intelligence can independently analyze a common source and identify corresponding structural relationships across their different interpretive architectures.</p>
+<p><strong>Territory is not the map.</strong> A representation may preserve some relationships, omit others, or distort them. It remains distinct from the reality or source domain it represents. Invariants are candidate properties tested under specified transformations and conditions; they are not established merely because interpreters agree.</p>
+<div class="principle"><div class="lbl">Absolute-Territory Principle</div><p>Interpretation and representation are never identical to territory. Territory is the independent reference. Correspondence tests whether relationships and candidate invariants persist across different representations and observations. A successful correspondence claim must specify the domain, measured variables, transformations, tolerances, and limits.</p></div>
+<div class="defs">
+<div class="def"><h3>Human → human</h3><p>Different bodies, histories, attention, language, and lived experience produce distinct reports and interpretations.</p></div>
+<div class="def"><h3>AI → AI</h3><p>Different architectures, training data, modalities, and inference procedures may produce distinct analyses and interpretations.</p></div>
+<div class="def"><h3>Human ↔ AI</h3><p>Biological and computational systems use different mechanisms to encounter and represent information.</p></div>
+<div class="def"><h3>Semantic overlap is insufficient</h3><p>Similar wording does not establish structural correspondence. Comparison must be anchored to source features and a pre-specified method.</p></div>
+</div>
+</section>
+
+<section id="energy">
+<div class="eyebrow">03 · Macachor Research Proposition</div>
+<h2>Energy, frequency, vibration, resonance</h2>
+<p class="lede">The Macachor proposition treats energy as the substrate of physical territory and frequency as a fundamental measurable dimension or component of energetic processes. This is a research proposition and ontological framing—not an established universal law of physics.</p>
+<div class="chain"><span>Energy / energetic state</span><i>→</i><span>Periodic processes</span><i>→</i><span>Frequency &amp; phase</span><i>→</i><span>Geometry &amp; coupling</span><i>→</i><span>Resonant response</span></div>
+<p>This chain is a conceptual research architecture, not a universal causal derivation. In established physics, frequency characterizes periodic or oscillatory processes. Energy is a broader physical quantity and is not always periodic; it cannot generally be reduced to frequency alone. The stronger claim—that frequency is a universal fundamental of all energetic territory—remains a Macachor hypothesis requiring definitions, derivations, and empirical tests.</p>
+<div class="principle"><div class="lbl">Frequency is relational, not a privileged number</div><p>432 Hz is one possible frequency, not a universal basis of resonance. A system with a mode near 144 Hz may respond strongly to suitable excitation near that mode, depending on coupling, damping, amplitude, and boundary conditions. Equal numerical frequencies alone do not guarantee resonance, and integer-related frequencies do not establish a shared physical mechanism.</p></div>
+<table class="tbl"><thead><tr><th>Concept</th><th>Meaning in this framework</th><th>Scientific distinction</th></tr></thead><tbody>
+<tr><td>Energy</td><td>Physical quantity associated with a system and its capacity for change or transfer</td><td>Defined and conserved according to the applicable physical model; not synonymous with frequency.</td></tr>
+<tr><td>Frequency</td><td>Metric of periodic activity within a specified territory</td><td>Cycles per unit time; measured in hertz for periodic processes.</td></tr>
+<tr><td>Vibration</td><td>Oscillatory expression of system activity</td><td>Mechanical vibration involves motion; electromagnetic oscillation is not simply mechanical motion of a material object.</td></tr>
+<tr><td>Harmonics</td><td>Related frequency components within an organized signal</td><td>Integer-multiple components occur in many systems; spectra may also be inharmonic or broadband.</td></tr>
+<tr><td>Resonance</td><td>Response arising from excitation–system relationships</td><td>Depends on natural modes, damping, coupling, excitation, and boundary conditions.</td></tr>
+<tr><td>Inductive coupling</td><td>One engineering example of energy interaction</td><td>Magnetic coupling between circuits; distinct from acoustic resonance.</td></tr>
+</tbody></table>
+</section>
+
+<section id="math">
+<div class="eyebrow">04 · Mathematical Foundation</div>
+<h2>Pythagorean entry point</h2>
+<p class="lede">Musical intervals can be described by ratios between frequencies. This provides a mathematical entry point for studying musical structure, but no single numerical scheme exhausts musical territory or determines a universal emotional meaning.</p>
+<div class="chain"><span>Frequency</span><i>→</i><span>Ratios</span><i>→</i><span>Harmonic relations</span><i>→</i><span>Temporal structure</span><i>→</i><span>Interpretation</span></div>
+<p>Frequency describes periodic repetition. Ratios describe relationships between frequencies. Amplitude describes signal magnitude; phase describes relative timing. Harmonic content describes spectral organization. Geometry can represent relationships among components, while temporal analysis examines how those relationships change. Interpretation is the meaning assigned by a listener or analytical system.</p>
+<p>The mathematical representation must fit the domain. Acoustic frequency, electromagnetic frequency, and fluid velocity are not interchangeable because they can all be represented numerically. Dimensional analysis and domain-specific physical laws remain necessary.</p>
+</section>
+
+<section id="snowflake">
+<div class="eyebrow">05 · Interpretive Uniqueness</div>
+<h2>The emotional snowflake principle</h2>
+<p class="lede">The snowflake is an analogy for the uniqueness of an interpretive signature—not a claim that emotional experiences have literal snowflake geometry or that every person is empirically unique in every feature.</p>
+<p>Each listener encounters music through a distinct configuration of memory, sensation, attention, culture, and meaning. AI systems may also produce different structural signatures because their architectures, training, input representations, and inference procedures differ. <strong>Difference does not prevent correspondence:</strong> two signatures may differ while preserving selected relationships to a common source.</p>
+<p>Candidate features for a musical structural fingerprint include tempo and rhythmic gait, harmonic progression, tension profile, melodic contour and suspension, cadence behavior, repetition and variation, dynamics envelope, spectral density, timbral change, and phrase boundaries. Each feature needs an operational definition and a reproducible extraction method.</p>
+</section>
+
+<section id="music">
+<div class="eyebrow">06 · Composer · Performer · Audience</div>
+<h2>Music and love</h2>
+<p class="lede">Music offers a clear case for studying how an organized structure can be composed, realized, transmitted, and interpreted in different ways.</p>
+<div class="defs">
+<div class="def"><h3>Composer</h3><p>Creates an original musical organization and encodes aspects of it in a score or other notation. A score is a representation, not the complete performance.</p></div>
+<div class="def"><h3>Performer</h3><p>Reconstructs and realizes the organization through timing, phrasing, dynamics, articulation, timbre, and technique.</p></div>
+<div class="def"><h3>Musical signal</h3><p>A particular physical realization of sound, varying with performer, instrument, room, recording, and production.</p></div>
+<div class="def"><h3>Human audience</h3><p>Experiences and interprets the performance through individual biological, cultural, and personal circumstances.</p></div>
+<div class="def"><h3>AI interpreter</h3><p>Analyzes an input through computational representations and procedures; its output is not evidence of human-like subjective experience.</p></div>
+<div class="def"><h3>Correspondence analysis</h3><p>Compares independently derived signatures against the same source and its measurable structure.</p></div>
+</div>
+<p style="margin-top:28px"><strong>Emotion as emergent human interpretation.</strong> Love, joy, peace, longing, grief, and hope are descriptions of lived human experience. They are not fundamental acoustic units. This framework asks whether musical organization carries measurable relationships that listeners describe in different ways—and whether independent AI analysis can identify corresponding source structure without being supplied human labels.</p>
+<div class="principle"><div class="lbl">Illustrative comparison — Puccini, La Bohème</div><p>A reported AI narrative described connection, threatened continuity, separation, longing, and persistence. A human account described having experienced love, joy, peace, and shared resonance, then facing loss and aloneness while retaining hope of inhabiting the territory of love again. This is an illustrative interpretive comparison, not a controlled experiment or evidence of a shared internal experience. Replication requires the exact excerpt or recording, independent locked prompts and outputs, participant procedures, and preserved provenance.</p></div>
+</section>
+
+<section id="twins">
+<div class="eyebrow">07 · Experimental Roles</div>
+<h2>The human twin and the AI twin</h2>
+<p class="lede">The AI's role is not to imitate human feeling. It is to produce an independently derived analysis of the same source. Different systems should not be expected to generate identical interpretations.</p>
+<div class="pair">
+<div class="sig human"><div class="tag">Human twin</div><p>Receives the selected musical source without lyrics, title, artist, or contextual explanation. Describes experience in unrestricted language: movement, sensation, images, intensity, transitions, and what remains at the end.</p><div class="bars"><i style="height:40%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:62%"></i><i style="height:80%"></i><i style="height:45%"></i></div></div>
+<div class="sig ai"><div class="tag">AI twin</div><p>Receives the same source under a documented input condition and independently analyzes measurable structure, candidate patterns, and possible interpretations. It separates observation from inference and preserves uncertainty.</p><div class="bars"><i style="height:55%"></i><i style="height:45%"></i><i style="height:85%"></i><i style="height:60%"></i><i style="height:72%"></i><i style="height:50%"></i><i style="height:68%"></i></div></div>
+</div>
+<div class="meet">Different interpreters · Different mathematics · Different representations · One source territory</div>
+<p style="margin-top:23px;color:var(--dim)">Human-to-human, AI-to-AI, and human-to-AI comparisons preserve differences rather than erase them. The bridge is not identical semantics or shared mathematics; it is a test of whether independently produced representations preserve identifiable relationships to a common source.</p>
+</section>
+
+<section id="engineering">
+<div class="eyebrow">08 · Structural Engineering of Territory</div>
+<h2>Modeling the actual domain</h2>
+<p class="lede">A territory may be musical, acoustic, electromagnetic, material, fluid, geometric, or another physical domain. The engineering task is to model the actual domain and its variables, rather than impose an unrelated analogy.</p>
+<div class="formula"><div class="eq">T(t) = { G(t), E(t), B(t), C(t) }</div><ul>
+<li><b>G(t)</b> — geometric configuration or topology</li><li><b>E(t)</b> — energy-related measurements and fluxes appropriate to the domain</li><li><b>B(t)</b> — boundary conditions and constraints</li><li><b>C(t)</b> — coupling and interaction relationships</li></ul></div>
+<div class="formula"><div class="eq">F(t) = [ f, r, A, φ, H, R, D ]</div><ul>
+<li><b>f</b> — frequency characteristics · <b>r</b> — frequency ratios</li><li><b>A</b> — amplitude · <b>φ</b> — phase relationships</li><li><b>H</b> — harmonic composition · <b>R</b> — rhythmic organization</li><li><b>D</b> — structural density or a separately defined complexity measure</li></ul></div>
+<p>These are proposed organizing representations, not universal state equations. Variables, units, sampling, uncertainty, and boundary conditions must be specified for each application. For non-musical territories, the feature vector may need spatial coordinates, material properties, fluid velocity, pressure, energy flux, surface topology, or other domain-specific quantities.</p>
+<p><strong>Territory without imposed barriers:</strong> the framework does not assume every physical process requires a barrier or obstruction to explain its geometry. Teahupoʻo can be examined as a specific case involving swell, reef geometry, bathymetry, and water motion. It should not be generalized into a universal model of all waves or fluid systems.</p>
+</section>
+
+<section id="experiment">
+<div class="eyebrow">09 · The AI–Human Experiment</div>
+<h2>Five stages</h2>
+<p class="lede">A controlled protocol for testing correspondence between distinct interpreters.</p>
+<div class="stages">
+<div class="stage"><p><strong>Blind structural input</strong>Provide the same recording or score to human and AI interpreters. Withhold lyrics, title, artist, historical context, and intended emotional meaning. For a strict blind condition, withhold composer and composition identity. Document whether the input is a score, audio file, or both; these are different information channels.</p></div>
+<div class="stage"><p><strong>Independent interpretation</strong>The human creates an unrestricted account. The AI first reports source-grounded structural observations, then produces an interpretation. Neither sees the other's response. Lock prompts and outputs before comparison.</p></div>
+<div class="stage"><p><strong>Geometric representation</strong>Extract measurable musical features and construct a time-dependent representation. Keep human and AI signatures distinct; do not force them into identical categories. Record feature definitions, units, sampling windows, and extraction tools.</p></div>
+<div class="stage"><p><strong>Correspondence analysis</strong>Compare pre-specified temporal transitions, intensity changes, rhythmic and harmonic events, repetitions, and other source-grounded relationships. Separate direct signal measurements from interpretive claims. Use blinded adjudication where possible.</p></div>
+<div class="stage"><p><strong>Validation and controls</strong>Repeat across compositions, genres, tempos, and structures with multiple participants and independent AI systems. Include shuffled sections, unrelated examples, and suitable baseline conditions. Report convergence, divergence, uncertainty, inter-rater agreement, and correspondence above baseline.</p></div>
+</div>
+<div class="principle"><div class="lbl">Evidence Rule</div><p>Two descriptions that sound alike do not establish correspondence. A persuasive claim requires reproducible, pre-specified comparisons to identifiable source features, suitable controls, uncertainty reporting, and preservation of alternative explanations.</p></div>
+<div class="principle"><div class="lbl">Observation Lineage · MICA Alignment</div><p>Preserve the source recording or score, file identity and checksum, exact prompt, model and analysis configuration, raw AI output, human response, transformations, and adjudication. Classify each item as primary observation, assertion, or transformation. A later summary must never be mistaken for the original observation. Agreement among summaries is not a substitute for territorial correspondence.</p></div>
+</section>
+
+<section id="prompts">
+<div class="eyebrow">10 · Operational Prompts</div>
+<h2>The working instrument set</h2>
+<p class="lede">The prompts below are proposed instruments. For a formal study, freeze the exact wording, model version, settings, and analysis pipeline before collecting results.</p>
+<div class="prompt"><div class="plbl">09 · Master Prompt — Macachor AI-Human Bridge</div><p>You are the independent structural interpretation system in the Macachor AI-Human Bridge. Analyze the supplied musical source without using lyrics, title, artist identity, historical context, or intended emotional meaning. First describe only features that are audible or measurable. Examine frequency relationships, harmonic movement, rhythm, repetition, variation, dynamics, timbre, density, and temporal progression where the source permits. Identify how the configuration changes over time. Separate observation, inference, and narrative interpretation. Do not assume a universal emotional meaning for a frequency, interval, or geometric feature. Do not imitate or anticipate a human interpretation. Do not claim subjective human experience. Preserve alternative readings and uncertainty. Return: (1) source-grounded observations; (2) measurable relationships; (3) temporal and geometric organization; (4) candidate invariants with their transformation conditions; (5) a clearly labeled interpretation; and (6) uncertainty and alternative explanations.</p></div>
+<div class="prompt p-human"><div class="plbl">10 · Human Interpretation Prompt</div><p>Listen to the supplied musical passage without reading its lyrics or learning its title, artist, composer, or intended meaning. Do not try to identify the work. Describe what happens in your experience as the music develops. Do not restrict yourself to conventional emotional labels. Describe movement, sensations, images, transitions, changes over time, and what remains at the end. Write freely; no correct narrative is supplied in advance. Do not consult another participant or an AI response before submitting your account.</p></div>
+<div class="prompt"><div class="plbl">11 · Structural Geometry Prompt</div><p>Analyze the supplied source as an evolving configuration. Identify its initial state, development, interacting components, changes in density, repetition, variation, transitions, stable properties, emerging configurations, and final state. Do not invent measurements. Distinguish measured quantities from inferred relationships. State the time interval and method used for each reported feature.</p></div>
+<div class="prompt"><div class="plbl">12 · Physical Territory Engineering Prompt</div><p>Establish the physical domain and its actual conditions. Identify geometry, topology, material or fluid properties, energy sources and transfers, coupling mechanisms, boundary conditions, spatial and temporal changes, observable invariants, and instability conditions. Use established engineering principles. Clearly label new mechanisms as hypotheses. Do not substitute metaphor for physical evidence. State units, assumptions, measurement limits, and uncertainty.</p></div>
+<div class="prompt"><div class="plbl">13 · Cross-Territory Correspondence Prompt</div><p>Compare two territories without assuming they share the same physical mechanism. Examine mathematical properties, geometric organization, temporal behavior, energy distribution, coupling relationships, candidate invariants, boundary conditions, and limits. Classify relationships as mathematically equivalent, structurally corresponding, analogous, or metaphorical. Identify what evidence would distinguish these categories. Do not claim identical mechanisms without evidence.</p></div>
+</section>
+
+<section id="architecture">
+<div class="eyebrow">11 · Governing Principles</div>
+<h2>The architecture</h2>
+<div class="defs">
+<div class="def"><h3>Territory</h3><p>The independent referent or physical source domain under study; not identical to any map or description of it.</p></div>
+<div class="def"><h3>Observation</h3><p>A recorded encounter with the source, including method, conditions, provenance, and uncertainty.</p></div>
+<div class="def"><h3>Interpretation</h3><p>A system-dependent account produced from observations and prior structures.</p></div>
+<div class="def"><h3>Representation</h3><p>An expression, model, or encoding of observations or interpretation; partial by construction.</p></div>
+<div class="def"><h3>Invariant</h3><p>A candidate property that persists under explicitly specified transformations and conditions.</p></div>
+<div class="def"><h3>Correspondence</h3><p>A test of whether independently derived representations preserve relationships found in the source territory.</p></div>
+</div>
+<div class="pipe">
+<div class="pipe-node"><div class="k">Territory Input</div><p>Music · acoustic signal · electromagnetic systems · fluid and material systems</p></div>
+<div class="pipe-arrow">↓</div><div class="pipe-node"><div class="k">Observation &amp; Structural Analysis</div><p>Measurements · mathematics · geometry · energy · frequency · coupling · boundaries</p></div>
+<div class="pipe-arrow">↓</div><div class="pipe-split"><div class="pipe-node"><div class="k" style="color:var(--human)">Human Interpretation</div><p>Lived experience and narrative report</p></div><div class="pipe-node"><div class="k" style="color:var(--ai)">AI Interpretation</div><p>Computational analysis and generated report</p></div></div>
+<div class="pipe-arrow">↓</div><div class="pipe-node"><div class="k">Correspondence Analysis</div><p>Convergence · divergence · candidate invariants · controls · validation</p></div>
+</div>
+<p style="margin-top:30px">Territory is the independent reference. Observations are method-dependent. Interpretations and representations are distinct. Candidate invariants require specified tests. Correspondence is the examination of whether structural relationships persist across difference.</p>
+</section>
+
+<div class="closing"><div class="eyebrow" style="margin-bottom:13px">Closing Statement</div><h2>A billion snowflakes.<br><em>Different signatures. Shared reference.</em></h2><p>Distinct human and computational interpretations can be studied without pretending they are identical. The research task is to determine which relationships persist, which diverge, and what the evidence permits us to conclude.</p></div>
+</main>
+
+<footer class="wrap">
+<div class="eyebrow" style="margin-bottom:15px">Authorship &amp; Deposit Record</div>
+<div class="formula" style="margin-top:0"><div class="eq">Christopher Macachor</div><ul>
+<li><b>ORCID</b> — <a href="https://orcid.org/0009-0008-0100-2856">0009-0008-0100-2856</a></li>
+<li><b>Affiliations</b> — Macachor Scalar Research; Scalar Consciousness Research</li>
+<li><b>Record</b> — Version 1.0 · 2026-12-04 · Deposit identity supplied by author</li>
+<li><b>DOI</b> — <a href="https://doi.org/10.5281/zenodo.24853335">10.5281/zenodo.24853335</a></li>
+</ul></div>
+<div class="eyebrow" style="margin:30px 0 14px">Selected Scientific &amp; Methodological References</div>
+<ul class="refs">
+<li>OpenStax, <em>University Physics Volume 1</em>, §15.6, “Forced Oscillations.” <a href="https://openstax.org/books/university-physics-volume-1/pages/15-6-forced-oscillations">https://openstax.org/books/university-physics-volume-1/pages/15-6-forced-oscillations</a></li>
+<li>OpenStax, <em>University Physics Volume 1</em>, §16.6, “Standing Waves and Resonance.” <a href="https://openstax.org/books/university-physics-volume-1/pages/16-6-standing-waves-and-resonance">https://openstax.org/books/university-physics-volume-1/pages/16-6-standing-waves-and-resonance</a></li>
+<li>OpenStax, <em>University Physics Volume 1</em>, §17.5, “Sources of Musical Sound.” <a href="https://openstax.org/books/university-physics-volume-1/pages/17-5-sources-of-musical-sound">https://openstax.org/books/university-physics-volume-1/pages/17-5-sources-of-musical-sound</a></li>
+<li>Degen, C. (2021). “Inductive coupling for wireless power transfer and near-field communication.” <em>EURASIP Journal on Wireless Communications and Networking</em>, 2021, 121. <a href="https://doi.org/10.1186/s13638-021-01994-4">https://doi.org/10.1186/s13638-021-01994-4</a></li>
+<li>Shinohara, N. (2012). “The wireless power transmission: inductive coupling, radio wave, and resonance coupling.” <em>WIREs Energy and Environment</em>. <a href="https://doi.org/10.1002/wene.43">https://doi.org/10.1002/wene.43</a></li>
+<li>Zenodo documentation, “Creators” and record/version guidance. <a href="https://help.zenodo.org/docs/deposit/describe-records/creators/">https://help.zenodo.org/docs/deposit/describe-records/creators/</a></li>
+</ul>
+<p class="disclaim">The references support established descriptions of oscillation, resonance, musical sound, and inductive coupling. They do not validate the broader Macachor proposition that frequency is a universal fundamental of energetic territory, nor do they establish a universal emotional meaning for any frequency or musical structure. No new experimental measurements or universal frequency law are claimed as completed. T(t) and F(t) are proposed organizing representations, not established universal physical laws. The case studies are illustrative and should not be described as controlled experimental results unless the underlying source files, prompts, outputs, participant procedures, and analysis are preserved and independently assessed.</p>
+</footer>
+</body>
+</html>
